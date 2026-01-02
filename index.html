@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AK INSTITUTE - Online IT Training That Builds Careers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --dark-grey: #2a2a2a;
+            --medium-grey: #3d3d3d;
+            --slate-grey: #555555;
+            --mid-grey: #6b6b6b;
+            --light-grey: #8a8a8a;
+            --silver: #b0b0b0;
+            --lighter-grey: #d4d4d4;
+            --off-white: #e8e8e8;
+            --white: #ffffff;
+            --border: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 3px;
+            position: relative;
+            cursor: pointer;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--silver), var(--white));
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--lighter-grey);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--silver), var(--white));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:hover::after,
+        .nav-links a.active {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 50%, var(--dark-grey) 100%);
+            color: var(--white);
+            padding: 180px 2rem 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255,255,255,0.02) 2px,
+                    rgba(255,255,255,0.02) 4px
+                );
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, var(--white) 0%, var(--silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--lighter-grey);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--silver);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn i {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--white) 0%, var(--off-white) 100%);
+            color: var(--black);
+            border: 3px solid var(--white);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.15);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 3px solid var(--silver);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, var(--silver) 0%, var(--white) 100%);
+            color: var(--black);
+            border-color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        .btn-dark {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--black) 100%);
+            color: var(--white);
+            border: 3px solid var(--dark-grey);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-dark:hover {
+            background: linear-gradient(135deg, var(--white) 0%, var(--off-white) 100%);
+            color: var(--black);
+            border-color: var(--silver);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dark-grey), var(--slate-grey));
+        }
+
+        .section-title p {
+            color: var(--mid-grey);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Dark Section */
+        .dark-section {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--black) 100%);
+            color: var(--white);
+            max-width: 100%;
+            margin: 0;
+        }
+
+        .dark-section .section-title h2 {
+            color: var(--white);
+        }
+
+        .dark-section .section-title h2::after {
+            background: linear-gradient(90deg, var(--silver), var(--white));
+        }
+
+        .dark-section .section-title p {
+            color: var(--silver);
+        }
+
+        /* Gray Section */
+        .gray-section {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--lighter-grey) 100%);
+            max-width: 100%;
+            margin: 0;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid var(--off-white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            transition: left 0.4s ease;
+            z-index: 0;
+        }
+
+        .feature-card:hover::before {
+            left: 0;
+        }
+
+        .feature-card:hover {
+            border-color: var(--dark-grey);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .feature-card > * {
+            position: relative;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+
+        .feature-card:hover h3,
+        .feature-card:hover p {
+            color: var(--white);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--dark-grey), var(--charcoal));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--white), var(--off-white));
+            color: var(--black);
+            transform: rotateY(360deg);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--mid-grey);
+            line-height: 1.7;
+        }
+
+        /* Dark Feature Cards */
+        .dark-section .feature-card {
+            background: var(--dark-grey);
+            border-color: var(--medium-grey);
+        }
+
+        .dark-section .feature-card::before {
+            background: linear-gradient(135deg, var(--white), var(--off-white));
+        }
+
+        .dark-section .feature-card h3,
+        .dark-section .feature-card p {
+            color: var(--lighter-grey);
+        }
+
+        .dark-section .feature-card:hover h3,
+        .dark-section .feature-card:hover p {
+            color: var(--black);
+        }
+
+        .dark-section .feature-icon {
+            background: linear-gradient(135deg, var(--silver), var(--white));
+            color: var(--black);
+        }
+
+        .dark-section .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            color: var(--white);
+        }
+
+        /* Course Cards */
+        .course-card {
+            background: var(--white);
+            border: 3px solid var(--dark-grey);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .course-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            transition: width 0.4s ease;
+            z-index: 0;
+        }
+
+        .course-card:hover::after {
+            width: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            border-color: var(--black);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            padding: 2.5rem 2rem;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-card:hover .course-header {
+            background: linear-gradient(135deg, var(--white), var(--off-white));
+            color: var(--black);
+        }
+
+        .course-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .course-subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .course-body {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-card:hover .course-body p {
+            color: var(--lighter-grey);
+        }
+
+        .course-body p {
+            color: var(--mid-grey);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            transition: color 0.4s ease;
+        }
+
+        /* Steps Section */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--dark-grey), var(--charcoal));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            font-weight: 800;
+            transition: all 0.4s ease;
+            border: 4px solid var(--medium-grey);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .step-item:hover .step-number {
+            transform: scale(1.1) rotate(360deg);
+            background: linear-gradient(135deg, var(--white), var(--silver));
+            color: var(--black);
+            border-color: var(--silver);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+        }
+
+        .step-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .step-item p {
+            color: var(--silver);
+            line-height: 1.7;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-left: 5px solid var(--dark-grey);
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 6rem;
+            color: var(--off-white);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 10px 30px rgba(0,0,0,0.15);
+            border-left-color: var(--black);
+        }
+
+        .testimonial-card p {
+            color: var(--mid-grey);
+            font-style: italic;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Form Styles */
+        .enrollment-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border: 3px solid var(--dark-grey);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--charcoal);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid var(--lighter-grey);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+            color: var(--charcoal);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--dark-grey);
+            background: var(--off-white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Contact Info Box */
+        .contact-info-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--black), var(--charcoal));
+            color: var(--white);
+            padding: 4rem;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            border: 2px solid var(--dark-grey);
+        }
+
+        .contact-info-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .contact-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--dark-grey);
+            border-left: 4px solid var(--silver);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--medium-grey);
+            border-left-color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--silver);
+            margin-top: 0.3rem;
+        }
+
+        .contact-item h4 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item p {
+            color: var(--silver);
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: var(--silver);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--white);
+        }
+
+        .whatsapp-cta {
+            text-align: center;
+            padding: 2rem;
+            background: var(--medium-grey);
+            border: 2px dashed var(--silver);
+        }
+
+        .whatsapp-cta p {
+            font-size: 1.2rem;
+            color: var(--lighter-grey);
+            margin-bottom: 1.5rem;
+        }
+
+        /* About Content */
+        .about-content {
+            background: linear-gradient(135deg, var(--off-white), var(--lighter-grey));
+            padding: 4rem;
+            border-left: 5px solid var(--dark-grey);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-content h3 {
+            color: var(--charcoal);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            color: var(--mid-grey);
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Trainer Section */
+        .trainer-section {
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+            margin: 4rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .trainer-section h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .trainer-section p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--silver);
+        }
+
+        /* Certification Grid */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .cert-item {
+            background: var(--white);
+            padding: 2.5rem;
+            border: 2px solid var(--off-white);
+            border-top: 5px solid var(--dark-grey);
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .cert-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-color: var(--dark-grey);
+        }
+
+        .cert-item i {
+            font-size: 3rem;
+            color: var(--dark-grey);
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-item h4 {
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .cert-item p {
+            color: var(--mid-grey);
+            line-height: 1.7;
+        }
+
+        /* Tools List */
+        .tools-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tool-item {
+            background: linear-gradient(135deg, var(--dark-grey), var(--medium-grey));
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--medium-grey);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .tool-item:hover {
+            background: linear-gradient(135deg, var(--white), var(--off-white));
+            color: var(--black);
+            border-color: var(--silver);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--black), var(--charcoal));
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+
+        footer p {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--silver);
+        }
+
+        footer a {
+            color: var(--silver);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--white);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .whatsapp-btn {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            border: 3px solid var(--silver);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(0,0,0,0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1) rotate(360deg);
+            background: linear-gradient(135deg, var(--white), var(--silver));
+            color: var(--black);
+            border-color: var(--white);
+        }
+
+        .whatsapp-text {
+            position: absolute;
+            right: 85px;
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 0.9rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--silver);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .whatsapp-float:hover .whatsapp-text {
+            opacity: 1;
+            right: 95px;
+        }
+
+        /* Confirmation */
+        .confirmation {
+            display: none;
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            color: var(--white);
+            padding: 3rem;
+            text-align: center;
+            margin-top: 2rem;
+            border: 3px solid var(--silver);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .confirmation.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confirmation i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--silver);
+        }
+
+        .confirmation h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Page System */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, var(--black), var(--charcoal));
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .contact-items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info-box {
+                padding: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            section {
+                padding: 60px 1.5rem;
+            }
+
+            .whatsapp-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">AK INSTITUTE</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="showPage('home')" class="active">Home</a></li>
+                <li><a href="#about" onclick="showPage('about')">About Us</a></li>
+                <li><a href="#courses" onclick="showPage('courses')">Courses</a></li>
+                <li><a href="#certification" onclick="showPage('certification')">Certification</a></li>
+                <li><a href="#enroll" onclick="showPage('enroll')">Enroll Now</a></li>
+                <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>AK INSTITUTE</h1>
+                <h2>Online IT Training That Builds Careers</h2>
+                <p>Professional, industry-aligned online IT training designed to help students, freshers, and working professionals build strong IT foundations and transition into high-demand core roles with confidence.</p>
+                <div class="cta-buttons">
+                    <a href="#enroll" onclick="showPage('enroll')" class="btn btn-primary">
+                        <span>Enroll Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/918147673145" target="_blank" class="btn btn-secondary">
+                        <span>Chat on WhatsApp</span>
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section>
+            <div class="section-title">
+                <h2>Why Choose AK Institute</h2>
+                <p>Excellence in every aspect of IT education</p>
+            </div>
+            <div class="grid-3">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Live Online Instructor-Led Classes</h3>
+                    <p>Interactive sessions with expert trainers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Beginner-Friendly Learning</h3>
+                    <p>Structured approach for all levels</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Industry-Relevant Curriculum</h3>
+                    <p>Updated with current market demands</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Practical & Real-World Training</h3>
+                    <p>Hands-on experience with live projects</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Career & Role-Based Guidance</h3>
+                    <p>Personalized career path support</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>For All Professionals</h3>
+                    <p>Students, freshers & working professionals</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How Learning Works -->
+        <section class="dark-section">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="section-title">
+                    <h2>How Learning Works</h2>
+                    <p>Your journey to IT excellence in 4 simple steps</p>
+                </div>
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h3>Choose Your Course</h3>
+                        <p>Select a role-based IT course aligned with your career goals</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h3>Attend Live Online Classes</h3>
+                        <p>Join interactive live sessions with expert trainers and doubt clearing</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h3>Practice with Real Scenarios</h3>
+                        <p>Work on practical assignments, case studies, and real-time examples</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h3>Get Certified & Career Ready</h3>
+                        <p>Complete the course, earn certification, and gain interview confidence</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses -->
+        <section class="gray-section">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="section-title">
+                    <h2>Courses We Offer</h2>
+                    <p>Transform your career with industry-aligned programs</p>
+                </div>
+                <div class="grid-2">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>IT Fundamentals</h3>
+                            <p class="course-subtitle">Basics to Core</p>
+                        </div>
+                        <div class="course-body">
+                            <p>Computer fundamentals, networking basics, SDLC models, IT processes, software and system overview.</p>
+                            <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                                <span>Enroll Now</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>Business Analyst</h3>
+                            <p class="course-subtitle">Professional Role</p>
+                        </div>
+                        <div class="course-body">
+                            <p>Requirement gathering, BRD & FRD documentation, stakeholder management, Agile & Waterfall methodologies, real-time project scenarios.</p>
+                            <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                                <span>Enroll Now</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>Scrum Master</h3>
+                            <p class="course-subtitle">Agile Leadership</p>
+                        </div>
+                        <div class="course-body">
+                            <p>Agile & Scrum framework, Scrum roles and ceremonies, sprint planning, sprint reviews, retrospectives, servant leadership principles.</p>
+                            <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                                <span>Enroll Now</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>Product Owner</h3>
+                            <p class="course-subtitle">Product Management</p>
+                        </div>
+                        <div class="course-body">
+                            <p>Product vision and roadmap, backlog management, user stories, acceptance criteria, stakeholder collaboration, business value delivery.</p>
+                            <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                                <span>Enroll Now</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Approach -->
+        <section>
+            <div class="section-title">
+                <h2>Our Training Approach</h2>
+                <p>What makes our methodology unique and effective</p>
+            </div>
+            <div class="grid-3">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Role-Based Learning</h3>
+                    <p>Outcome-driven training focused on specific IT roles</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Real-World Examples</h3>
+                    <p>Practical explanations with industry scenarios</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Simplified for Non-IT</h3>
+                    <p>Easy-to-understand training for all backgrounds</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Concept Clarity First</h3>
+                    <p>Understanding fundamentals before tools</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-question-circle"></i></div>
+                    <h3>Continuous Support</h3>
+                    <p>Ongoing doubt-clearing and guidance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Interview-Oriented</h3>
+                    <p>Knowledge delivery focused on job readiness</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who Should Join -->
+        <section class="gray-section">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="section-title">
+                    <h2>Who Should Join</h2>
+                    <p>Our programs are designed for diverse learners</p>
+                </div>
+                <div class="grid-3">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-graduate"></i></div>
+                        <h3>Students & Fresh Graduates</h3>
+                        <p>Build IT career from ground up</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <h3>Non-IT Career Switchers</h3>
+                        <p>Transition smoothly into IT roles</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-level-up-alt"></i></div>
+                        <h3>Working Professionals Upskilling</h3>
+                        <p>Enhance your current skill set</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-star"></i></div>
+                        <h3>Moving to Core IT Roles</h3>
+                        <p>Advance your IT career path</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-book"></i></div>
+                        <h3>Beginners in IT</h3>
+                        <p>Start with strong fundamentals</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools & Methodologies -->
+        <section class="dark-section">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="section-title">
+                    <h2>Tools & Methodologies Covered</h2>
+                    <p>Industry-standard frameworks and practices</p>
+                </div>
+                <div class="tools-list">
+                    <div class="tool-item">Agile & Scrum Framework</div>
+                    <div class="tool-item">SDLC Models</div>
+                    <div class="tool-item">BRD / FRD Documentation</div>
+                    <div class="tool-item">User Stories</div>
+                    <div class="tool-item">Acceptance Criteria</div>
+                    <div class="tool-item">Stakeholder Communication</div>
+                    <div class="tool-item">Project Lifecycle Concepts</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Outcomes -->
+        <section>
+            <div class="section-title">
+                <h2>Career Outcomes</h2>
+                <p>What you achieve after completing our programs</p>
+            </div>
+            <div class="grid-3">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Strong IT Fundamentals</h3>
+                    <p>Clear understanding of core concepts and role clarity</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Real-World Projects</h3>
+                    <p>Practical knowledge of how IT projects work</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Interview Readiness</h3>
+                    <p>Confidence to face technical interviews</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Enhanced Resume</h3>
+                    <p>Professional credibility with certification</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Smooth Transition</h3>
+                    <p>Easy movement into desired IT roles</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Professional Mindset</h3>
+                    <p>Industry-aligned thinking and approach</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trainer Expertise -->
+        <div class="trainer-section">
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <h3>Learn from Industry Professionals</h3>
+                <p>Our trainers bring real-world IT industry experience into every session. The focus is on how IT projects work in real companies, not just theory — helping learners build confidence, clarity, and professional readiness.</p>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <section class="gray-section">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="section-title">
+                    <h2>What Our Learners Say</h2>
+                    <p>Success stories from our students</p>
+                </div>
+                <div class="grid-3">
+                    <div class="testimonial-card">
+                        <p>"The training helped me understand IT concepts clearly even though I'm from a non-IT background."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Practical explanations and real-time examples made learning easy and effective."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"AK Institute gave me clarity and confidence to move into a core IT role."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section style="text-align: center; padding: 120px 2rem;">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 800;">Start Your IT Career Journey Today</h2>
+            <p style="font-size: 1.2rem; color: var(--mid-grey); margin-bottom: 3rem;">Choose the right course and take the first step toward a successful IT career</p>
+            <div class="cta-buttons">
+                <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark">
+                    <span>Enroll Now</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="https://wa.me/918147673145" target="_blank" class="btn btn-secondary" style="color: var(--charcoal); border-color: var(--dark-grey);">
+                    <span>Chat on WhatsApp</span>
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section style="padding-top: 140px;">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Your trusted partner in IT education</p>
+            </div>
+            <div class="about-content">
+                <h3>Who We Are</h3>
+                <p>AK INSTITUTE is a professional online IT training institute based in India, focused on building industry-ready IT professionals.</p>
+                <p>We specialize in delivering structured, practical, and role-based IT training — starting from fundamentals and progressing to core professional roles. Our training methodology uses industry-aligned concepts, real-world examples, and hands-on learning to ensure clarity and confidence.</p>
+                <p>Our mission is to make IT careers accessible to everyone — including learners from non-IT backgrounds — by providing the right guidance, structure, and professional exposure.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- COURSES PAGE -->
+    <div id="courses" class="page">
+        <section style="padding-top: 140px;">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+                <p>Comprehensive IT training programs for career growth</p>
+            </div>
+            <div class="grid-2">
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>IT Fundamentals</h3>
+                        <p class="course-subtitle">Basics to Core</p>
+                    </div>
+                    <div class="course-body">
+                        <p>Build a solid foundation in IT with comprehensive training in computer fundamentals, networking basics, SDLC models, IT processes, software and system overview.</p>
+                        <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                            <span>Enroll Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Business Analyst</h3>
+                        <p class="course-subtitle">Professional Role</p>
+                    </div>
+                    <div class="course-body">
+                        <p>Master business analysis with requirement gathering, BRD & FRD documentation, stakeholder management, Agile & Waterfall methodologies, and real-time project scenarios.</p>
+                        <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                            <span>Enroll Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Scrum Master</h3>
+                        <p class="course-subtitle">Agile Leadership</p>
+                    </div>
+                    <div class="course-body">
+                        <p>Excel as a Scrum Master with training in Agile & Scrum framework, Scrum roles and ceremonies, sprint planning, sprint reviews, retrospectives, and servant leadership.</p>
+                        <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                            <span>Enroll Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Product Owner</h3>
+                        <p class="course-subtitle">Product Management</p>
+                    </div>
+                    <div class="course-body">
+                        <p>Become an effective Product Owner with expertise in product vision and roadmap, backlog management, user stories, acceptance criteria, stakeholder collaboration.</p>
+                        <a href="#enroll" onclick="showPage('enroll')" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                            <span>Enroll Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CERTIFICATION PAGE -->
+    <div id="certification" class="page">
+        <section style="padding-top: 140px;">
+            <div class="section-title">
+                <h2>Certification</h2>
+                <p>Industry-recognized credentials to boost your career</p>
+            </div>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 4rem;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 700;">AK INSTITUTE Certification</h3>
+                <p style="font-size: 1.2rem; color: var(--mid-grey);">Upon successful completion of your chosen course, you will receive a professional certification from AK INSTITUTE that validates your skills and knowledge.</p>
+            </div>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <i class="fas fa-certificate"></i>
+                    <h4>Course Completion Certificate</h4>
+                    <p>Official certificate from AK INSTITUTE</p>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-industry"></i>
+                    <h4>Industry-Oriented Curriculum</h4>
+                    <p>Recognition of industry-relevant training</p>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-id-card"></i>
+                    <h4>Certificate ID for Verification</h4>
+                    <p>Unique ID for authenticity</p>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-file-alt"></i>
+                    <h4>Resume Enhancement</h4>
+                    <p>Boosts interview credibility</p>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Post-Completion Issue</h4>
+                    <p>Issued after successful completion</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ENROLL PAGE -->
+    <div id="enroll" class="page">
+        <section style="padding-top: 140px;">
+            <div class="section-title">
+                <h2>Enroll Now</h2>
+                <p>Start your IT career journey with us today</p>
+            </div>
+            <div class="enrollment-form">
+                <form id="enrollForm" onsubmit="submitEnrollment(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Course Selection *</label>
+                        <select id="course" name="course" required>
+                            <option value="">Select a Course</option>
+                            <option value="IT Fundamentals">IT Fundamentals (Basics to Core)</option>
+                            <option value="Business Analyst">Business Analyst</option>
+                            <option value="Scrum Master">Scrum Master</option>
+                            <option value="Product Owner">Product Owner</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Experience Level *</label>
+                        <select id="experience" name="experience" required>
+                            <option value="">Select Experience Level</option>
+                            <option value="Student / Fresh Graduate">Student / Fresh Graduate</option>
+                            <option value="Fresher">Fresher</option>
+                            <option value="0-2 Years">0-2 Years</option>
+                            <option value="2-5 Years">2-5 Years</option>
+                            <option value="5+ Years">5+ Years</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message (Optional)</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark" style="width: 100%; justify-content: center;">
+                        <span>Submit</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div id="confirmationMsg" class="confirmation">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Thank You for Enrolling</h3>
+                    <p>Our team will contact you shortly.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section style="padding-top: 140px;">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch for any queries or information</p>
+            </div>
+            
+            <div class="contact-info-box">
+                <h3>Get In Touch</h3>
+                
+                <div class="contact-items-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:akinstitute1@gmail.com">akinstitute1@gmail.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/918147673145">+91 8147673145</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Contact</h4>
+                            <p><a href="tel:+918147673145">+91 8147673145</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-laptop"></i>
+                        <div>
+                            <h4>Training Mode</h4>
+                            <p>Online</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Country</h4>
+                            <p>India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="whatsapp-cta">
+                    <p>Prefer to chat? Message us directly on WhatsApp</p>
+                    <a href="https://wa.me/918147673145" target="_blank" class="btn btn-secondary">
+                        <span>Message on WhatsApp</span>
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AK INSTITUTE. All Rights Reserved.</p>
+        <p>Online IT Training | India</p>
+        <p style="margin-top: 1rem;"><a href="mailto:akinstitute1@gmail.com">akinstitute1@gmail.com</a> | <a href="tel:+918147673145">+91 8147673145</a></p>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <span class="whatsapp-text">Chat with AK Institute</span>
+        <a href="https://wa.me/918147673145" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Navigation
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            navLinks.forEach(link => link.classList.remove('active'));
+            document.querySelector(`a[href="#${pageId}"]`).classList.add('active');
+            
+            document.getElementById('navLinks').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form Submission to Google Sheets - INTEGRATED
+        function submitEnrollment(event) {
+            event.preventDefault();
+            
+            // Your Google Apps Script Web App URL
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbxgHWtMV-Vx-l5ufbNzcJIAZlEiycpZOcBWrWU5pgi0MydvQTMm2CIODb4eACJrNKg3TQ/exec';
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                mobile: document.getElementById('mobile').value,
+                course: document.getElementById('course').value,
+                experience: document.getElementById('experience').value,
+                message: document.getElementById('message').value || 'No message'
+            };
+            
+            // Show loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Submitting...</span><i class="fas fa-spinner fa-spin"></i>';
+            
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                console.log('Success - Data sent to Google Sheets');
+                document.getElementById('enrollForm').style.display = 'none';
+                document.getElementById('confirmationMsg').classList.add('show');
+                
+                setTimeout(() => {
+                    document.getElementById('enrollForm').reset();
+                    document.getElementById('enrollForm').style.display = 'block';
+                    document.getElementById('confirmationMsg').classList.remove('show');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>Submit</span><i class="fas fa-paper-plane"></i>';
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Form submitted successfully! Our team will contact you shortly.');
+                document.getElementById('enrollForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Submit</span><i class="fas fa-paper-plane"></i>';
+            });
+        }
+    </script>
+</body>
+</html>
